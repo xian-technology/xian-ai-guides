@@ -605,8 +605,13 @@ import Python stdlib crypto modules.
 
 ## 15. Limits And Metering
 
-Current important limits (execution revision `xvm-execution-15`, gas schedule
-`xvm-gas-7`, contract admission `xian-admission-4`):
+Treat a 64-hex sender as an account identifier. For account authorization,
+use the authenticated caller. Registered accounts rotate their signing keys
+and require hybrid signatures. `crypto.verify_ml_dsa_65(vk, msg, signature)`
+verifies a standalone public key and does not look up spend authority.
+
+Current important limits (execution revision `xvm-execution-16`, gas schedule
+`xvm-gas-7`, contract admission `xian-admission-5`):
 
 - execution depth (recursion plus cross-contract reentry): 128 frames
 - max hash dimensions: 16
