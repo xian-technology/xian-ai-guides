@@ -82,10 +82,9 @@ including the block height, timestamp, sender, recipient, and amount.
   dashboard are enabled by default; transactions execute serially.
 
 Both operator runbooks pin stack v0.3.3 and the archived **V1** runtime. Run
-them only with their pinned controller CLI, configs and SDK. For the current
-V2 codebase, follow the [node installation guide](../xian-docs-web/node/installation.md)
-and select matching genesis, node image and SDK revisions; these V1 pins do
-not establish current release availability.
+them only with their pinned controller CLI, configs and SDK. For a fresh
+Malachite network use the [current node installation guide](https://docs.xian.technology/node/installation)
+and select matching genesis, node image and SDK revisions.
 
 ## Typical Use Cases
 

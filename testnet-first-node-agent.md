@@ -28,7 +28,7 @@ chain to one machine. Generate fresh fixture keys and genesis for this network.
 
 Use the signed, digest-pinned **integrated Docker node image**, prepared with
 `xian-cli` and deployed to Linux with `xian-deploy`. The integrated image runs
-CometBFT and ABCI together. This is the maintained released-artifact path and
+CometBFT and ABCI together. This is the archived V1 release path and
 avoids independently building different runtimes on participant servers.
 
 Enable BDS/PostgreSQL indexing, read-only GraphQL with GraphiQL, and the node
