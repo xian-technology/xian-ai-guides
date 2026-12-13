@@ -610,8 +610,8 @@ use the authenticated caller. Registered accounts rotate their signing keys
 and require hybrid signatures. `crypto.verify_ml_dsa_65(vk, msg, signature)`
 verifies a standalone public key and does not look up spend authority.
 
-Current important limits (execution revision `xvm-execution-17`, gas schedule
-`xvm-gas-8`, contract admission `xian-admission-6`):
+Current important limits (execution revision `xvm-execution-18`, gas schedule
+`xvm-gas-8`, contract admission `xian-admission-9`):
 
 - execution depth (recursion plus cross-contract reentry): 128 frames
 - max hash dimensions: 16
