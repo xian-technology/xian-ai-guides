@@ -610,14 +610,14 @@ use the authenticated caller. Registered accounts rotate their signing keys
 and require hybrid signatures. `crypto.verify_ml_dsa_65(vk, msg, signature)`
 verifies a standalone public key and does not look up spend authority.
 
-Current important limits (execution revision `xvm-execution-18`, gas schedule
+Current important limits (execution revision `xvm-execution-19`, gas schedule
 `xvm-gas-8`, contract admission `xian-admission-9`):
 
 - execution depth (recursion plus cross-contract reentry): 128 frames
 - max hash dimensions: 16
 - max storage key size (whole key, UTF-8): 511 bytes
 - max contract source submission size: 128 KiB
-- max aggregate write capacity per transaction: 128 KiB
+- metered writes must total less than 128 KiB across the transaction, including nested constructors and event fields
 - max `range(...)` / sequence repetition length: 131,072 entries
 - max binary allocation / string repetition size: 128 KiB
 - max integer string chars: 8192
