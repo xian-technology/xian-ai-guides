@@ -369,6 +369,9 @@ itself (`settings["mode"] = mode`) are not supported: read the value with
 `.get()`, change the local copy, and write it back with `.set(...)`, or use
 `settings.update({"mode": mode})`.
 
+Calling `.set(None)` deletes the value. In the same transaction, a local
+`.get()` returns the declared default and a foreign read returns `None`.
+
 ### `Hash`
 
 Use `Hash` for mappings:
@@ -384,8 +387,9 @@ Hash behavior:
 - max 16 dimensions
 - each key component must not contain `:` or `.`
 - the whole storage key (`contract.hash:key1:key2`, UTF-8 bytes) must be at
-  most 511 bytes; a write with a longer key fails the transaction, and a
-  lookup with a longer key finds nothing
+  most 511 bytes. A longer full key fails on write and reads as missing
+  if its hash component fits. A key or prefix that exceeds the rendering
+  limit fails the transaction even on reads and scans
 - hash slices are forbidden
 - `key in my_hash` is forbidden
 - missing keys return `default_value` if provided, otherwise `None`
@@ -610,7 +614,7 @@ use the authenticated caller. Registered accounts rotate their signing keys
 and require hybrid signatures. `crypto.verify_ml_dsa_65(vk, msg, signature)`
 verifies a standalone public key and does not look up spend authority.
 
-Current important limits (execution revision `xvm-execution-19`, gas schedule
+Current important limits (execution revision `xvm-execution-20`, gas schedule
 `xvm-gas-8`, contract admission `xian-admission-9`):
 
 - execution depth (recursion plus cross-contract reentry): 128 frames
