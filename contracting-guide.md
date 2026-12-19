@@ -657,7 +657,7 @@ at most 512 modules and 16 MiB of aggregate IR, including with metering disabled
 Per-transaction budget:
 
 - a chain's genesis fee policy caps one transaction at `max_tx_chi` (200,000
-  chi by default) and one block at `max_block_chi` (500,000 by default, counted
+  chi by default) and one block at `max_block_chi` (1,500,000 by default, counted
   over the chi each transaction supplies)
 - the VM never runs one V2 transaction past 1,000,000 chi
 - clients should supply a simulated estimate plus a small margin, never a
