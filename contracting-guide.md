@@ -20,10 +20,17 @@ When asked to write a Xian contract, do this in order:
    - invariants and failure messages
    - events needed by wallets, indexers, bots, or tests
    - time, randomness, cross-contract, or token-standard requirements
-2. Choose the smallest explicit state model that satisfies the spec.
-3. Write restricted Python contract source only.
-4. Write local `ContractingClient` tests for success and rejection paths.
-5. If deployment is requested, submit source through the public source-backed
+2. Check Xian Hub for an existing implementation when available. Search by
+   purpose and contract name with `hub_search_packages` or the catalog.
+   Inspect the full release with `hub_get_release`, including optional members,
+   deployment order and platform dependencies. Prefer a verified release pin
+   or a change in the owning repository over another maintained copy.
+   Check source hashes, review behavior and explain any gap before starting
+   a new implementation. Report if discovery was unavailable.
+3. Choose the smallest explicit state model that satisfies the spec.
+4. Write restricted Python contract source only.
+5. Write local `ContractingClient` tests for success and rejection paths.
+6. If deployment is requested, submit source through the public source-backed
    path. Do not produce public RPC defaults or public chain IDs.
 
 Good contract output is usually:
