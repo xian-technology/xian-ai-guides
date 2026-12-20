@@ -621,7 +621,7 @@ use the authenticated caller. Registered accounts rotate their signing keys
 and require hybrid signatures. `crypto.verify_ml_dsa_65(vk, msg, signature)`
 verifies a standalone public key and does not look up spend authority.
 
-Current important limits (execution revision `xvm-execution-20`, gas schedule
+Current important limits (execution revision `xvm-execution-21`, gas schedule
 `xvm-gas-8`, contract admission `xian-admission-9`):
 
 - execution depth (recursion plus cross-contract reentry): 128 frames
@@ -661,6 +661,13 @@ storage key, charged before parsing, once per module per transaction. Static
 imports and dynamic contract loads share that budget. Each transaction loads
 at most 512 modules and 16 MiB of aggregate IR, including with metering disabled.
 
+For metered transactions, revision 21 applies the governed `__chi_minimums`
+to both successful and failed calls. Before any unused-chi charge, take the
+maximum of execution chi, `min_tx_chi` and
+`ceil(signed_wire_bytes / bytes_per_chi)`. Fresh genesis sets those two
+parameters to 250 and 16 respectively. A supplied budget below the minimum
+fails admission. Use the actual signer and nonce when simulating.
+
 Per-transaction budget:
 
 - a chain's genesis fee policy caps one transaction at `max_tx_chi` (200,000
@@ -672,7 +679,7 @@ Per-transaction budget:
 - a paid transaction also charges half of supplied but unused chi, rounded
   down. That surplus is burned; rewards split the execution fee. The paid
   receipt's `chi_used` includes the unused-chi charge, while a simulation
-  reports the execution estimate
+  reports the estimate including the applicable minimum before that charge
 
 Practical implication:
 
