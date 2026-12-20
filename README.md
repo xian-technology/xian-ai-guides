@@ -2,8 +2,7 @@
 
 `xian-ai-guides` is a small, focused collection of context files that
 help LLMs generate accurate Xian smart contracts, GraphQL queries
-against the indexed BDS surface, matching test cases, and operator-managed
-testnet setup. Upload these
+against the indexed BDS surface, and matching test cases. Upload these
 files to an LLM (Claude, ChatGPT, LM Studio, …) as context, then ask
 it to produce contracts, queries, or tests.
 
@@ -73,18 +72,10 @@ including the block height, timestamp, sender, recipient, and amount.
   `{"__big_int__": "1152921504606846976"}`.
   For trading, query `dexMarket(tokenA:, tokenB:)` for typed pool fills,
   reserves, 24-hour totals and paginated candles in one operation.
-- [testnet-first-node-agent.md](testnet-first-node-agent.md) — coordinator
-  instructions for a fresh testnet, a separately funded treasury, released
-  Docker deployment with BDS, GraphQL, and dashboard, and a public participant handoff.
-- [testnet-join-agent.md](testnet-join-agent.md) — share with participants
-  alongside the coordinator's verified bundle to sync a full node and,
-  optionally, complete validator admission. Indexed query services and the
-  dashboard are enabled by default; transactions execute serially.
 
-Both operator runbooks pin stack v0.3.3 and the archived **V1** runtime. Run
-them only with their pinned controller CLI, configs and SDK. For a fresh
-Malachite network use the [current node installation guide](https://docs.xian.technology/node/installation)
-and select matching genesis, node image and SDK revisions.
+For Malachite node setup, follow the [installation guide](https://docs.xian.technology/node/installation)
+or use the [node skill](../xian-ai-skills/xian-node-skill/SKILL.md) with an
+approved genesis and matching node image.
 
 ## Typical Use Cases
 
@@ -97,11 +88,9 @@ and select matching genesis, node image and SDK revisions.
 
 ## Validation
 
-Guides are content. The validation gate is a careful re-read against
-the owning implementation: `xian-contracting`, the indexed BDS surface,
-or the pinned CLI/configs/node/deployment repos for operator guides. When a
-guide diverges from the current Xian
-stack, update it in the same change set.
+Check the contracting guide against `xian-contracting` and the GraphQL
+schema against the indexed BDS surface. Parse the JSON and check that all
+guide files are readable as UTF-8.
 
 ## Related Docs
 
