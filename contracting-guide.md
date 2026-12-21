@@ -357,6 +357,11 @@ token_balances = ForeignHash(
   parts for a hash) and holds at most 511 UTF-8 bytes, so admission rejects a
   `Variable` name longer than 446 bytes and a `Hash` name longer than 445
   bytes (`E024`).
+- Import only valid contract names (1 to 64 lowercase ASCII letters, digits or
+  underscores, starting with a letter): any other name is rejected (`E026`),
+  and a contract cannot import itself (`E027`, checked at deployment).
+- Variadic export parameters annotate each element: `*args: int` and
+  `**kwargs: str` check every extra argument as that type.
 
 ### `Variable`
 
