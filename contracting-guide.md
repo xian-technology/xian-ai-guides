@@ -636,8 +636,8 @@ For signed permits, `crypto.verify_account(owner, message, signature)` checks
 the registered active pair and epoch. Bind the chain, contract, purpose, terms,
 deadline and nonce in the message and consume the nonce on success.
 
-Current important limits (execution revision `xvm-execution-22`, gas schedule
-`xvm-gas-8`, contract admission `xian-admission-10`):
+Current important limits (execution revision `xvm-execution-23`, gas schedule
+`xvm-gas-8`, contract admission `xian-admission-11`):
 
 - execution depth (recursion plus cross-contract reentry): 128 frames
 - max hash dimensions: 16
