@@ -64,9 +64,9 @@ including the block height, timestamp, sender, recipient, and amount.
   stack-managed read-only BDS GraphQL surface using the native PostGraphile v5
   Amber preset. Global object IDs use `id`; numeric database IDs use `rowId`.
   JSONB fields return native JSON values. Use this when prompting for
-  indexed queries (blocks, transactions, addresses, events, shielded outputs,
-  state and state history, state patches, rewards, etc.). Its tables and
-  columns match the current BDS schema. JSON columns such as event `data` and
+  indexed queries (blocks, transactions, addresses, events, state and state
+  history, state patches, rewards, etc.). Its tables and columns match BDS
+  schema 11. JSON columns such as event `data` and
   state values hold V2 tagged numbers: a decimal is `{"__fixed__": "1.5"}` and
   an integer outside the safe JavaScript range is
   `{"__big_int__": "1152921504606846976"}`.
