@@ -637,7 +637,8 @@ Current important limits (execution revision `xvm-execution-22`, gas schedule
 - max storage key size (whole key, UTF-8): 511 bytes
 - max contract source submission size: 128 KiB
 - metered writes must total less than 128 KiB across the transaction, including nested constructors and event fields
-- max `range(...)` / sequence repetition length: 131,072 entries
+- max entries in a list or tuple built from an iterable or by repetition: 131,072
+  (`range(...)` itself is lazy and has no entry limit)
 - max binary allocation / string repetition size: 128 KiB
 - max integer string chars: 8192
 - max modular pow exponent bits: 8192
