@@ -411,6 +411,8 @@ Hash behavior:
   limit fails the transaction even on reads and scans
 - hash slices are forbidden
 - `key in my_hash` is forbidden
+- `h[a], h[b] = h[b], h[a]`, `h[a] = h[b] = v` and `for h[a] in values` write
+  each entry. A helper in the same contract can write to a hash passed to it
 - missing keys return `default_value` if provided, otherwise `None`
 
 Recommended existence pattern:
@@ -567,8 +569,8 @@ receiving funds, then wait for its immutable successor anchor. A pending anchor
 is `None`; keep the position locked until it is available. The node records it
 automatically, with no extra user activation transaction.
 
-Read readiness and resolved timers through direct contract/RPC views. BDS index
-height, zero lag and reindexing do not attest to system-only keeper transitions.
+Read readiness and resolved timers through direct contract/RPC views. The BDS
+index follows the chain with a delay, so use it for history only.
 
 This fixed seven-day gate refuses to reset an existing position. It demonstrates
 timing/state guards and transfers no tokens; add verified escrow receipt and
