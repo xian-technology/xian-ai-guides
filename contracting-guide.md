@@ -342,13 +342,15 @@ token_balances = ForeignHash(
   declared explicitly.
 - `Variable`, `Hash`, and `LogEvent` may only be called as the whole value of a
   module-level assignment, `name = Variable(...)`; calling them inside a
-  function or nesting them in another expression is rejected (`E022`).
+  function, `if` or loop, or nesting them in another expression, is rejected
+  (`E022`).
 - Tuple unpacking for ORM declarations is rejected.
 - For `Variable`, `Hash`, and `LogEvent`, do **not** pass `contract=` or
   `name=`; the compiler/runtime injects them.
 - Pass storage options as keyword arguments only: positional, `*args`, and
-  `**kwargs` arguments are rejected (`E023`). `LogEvent` is the exception: its
-  event name and params are positional.
+  `**kwargs` arguments are rejected (`E023`). Unknown options are rejected
+  too. `LogEvent` is the exception: pass exactly its event name and params
+  schema, positionally or as `event=` and `params=`.
 - `ForeignVariable` and `ForeignHash` require `foreign_contract=` and
   `foreign_name=` and reject `contract=`/`name=` (`E023`).
 - `ForeignVariable` and `ForeignHash` are read-only.
@@ -360,6 +362,11 @@ token_balances = ForeignHash(
 - Import only valid contract names (1 to 64 lowercase ASCII letters, digits or
   underscores, starting with a letter): any other name is rejected (`E026`),
   and a contract cannot import itself (`E027`, checked at deployment).
+- Write annotations unquoted; containers are `list[T]`, `set[T]`,
+  `frozenset[T]` or `dict[K, V]` (`E016`, `E018`).
+- Do not start a statement after a line holding only `\` or after a form feed
+  (`E028`). `break`/`continue` belong in loops, `return` in functions, and a
+  tuple or list cannot be an augmented target (`E029`).
 - Variadic export parameters annotate each element: `*args: int` and
   `**kwargs: str` check every extra argument as that type.
 
