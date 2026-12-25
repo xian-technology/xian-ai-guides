@@ -1,30 +1,36 @@
 # xian-ai-guides
 
-`xian-ai-guides` is a small, focused collection of context files that
-help LLMs generate accurate Xian smart contracts, GraphQL queries
-against the indexed BDS surface, and matching test cases. Upload these
-files to an LLM (Claude, ChatGPT, LM Studio, …) as context, then ask
-it to produce contracts, queries, or tests.
+[![CI](https://github.com/xian-technology/xian-ai-guides/actions/workflows/validate.yml/badge.svg)](https://github.com/xian-technology/xian-ai-guides/actions/workflows/validate.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-This repo is a content set, not an application. It contains no runtime
-code — just the prompts and references LLMs need to stay aligned with
-current Xian behavior.
+`xian-ai-guides` gives an LLM the context it needs to write correct Xian smart contracts,
+tests and GraphQL queries. Upload a file to Claude, ChatGPT, LM Studio or a similar tool,
+then ask for what you need.
 
-## Guide Usage Flow
+The repo holds two files and no code. Coding agents that load skills are better served by
+[`xian-ai-skills`](https://github.com/xian-technology/xian-ai-skills). To let an assistant
+act on a chain, use [`xian-mcp-server`](https://github.com/xian-technology/xian-mcp-server).
+
+## Overview
+
+| File | Upload it to |
+| --- | --- |
+| [`contracting-guide.md`](contracting-guide.md) | write, refactor or review contracts, and write their tests |
+| [`bds_graphql_schema.json`](bds_graphql_schema.json) | write queries for indexed chain data |
 
 ```mermaid
 flowchart LR
-  User["User prompt"] --> LLM["LLM session"]
-  Guides["Selected guide files"] --> LLM
+  User["Your prompt"] --> LLM["LLM session"]
+  Guides["Guide files"] --> LLM
   LLM --> Contract["Contract code"]
-  LLM --> Query["BDS GraphQL query"]
-  LLM --> Tests["Runtime-aware tests"]
+  LLM --> Tests["Matching tests"]
+  LLM --> Query["GraphQL query"]
   Runtime["Current Xian behavior"] --> Guides
 ```
 
 ## Quick Start
 
-Upload the relevant file(s) to an LLM and reference them in your prompt.
+Upload the file and mention it in your prompt.
 
 ```text
 Using the contracting guide provided, create a staking contract
@@ -38,63 +44,65 @@ the most recent 50 transfers for token contract `currency`,
 including the block height, timestamp, sender, recipient, and amount.
 ```
 
+Check generated contracts with [`xian-linter`](https://github.com/xian-technology/xian-linter)
+and test them before you deploy.
+
+## What the Files Cover
+
+### Contracting Guide
+
+Language rules, state types, decorators, the standard library, common patterns and
+pitfalls. It describes the `xian_vm_v2` runtime with execution revision `xvm-execution-23`
+and gas schedule `xvm-gas-8`.
+
+### GraphQL Schema
+
+The complete schema of the read-only GraphQL API that a node with BDS (the indexed data
+service) offers. It covers blocks, transactions, addresses, events, state and its history,
+state patches and rewards. Its tables and columns match BDS schema 11.
+
+- Global object IDs use `id`; numeric database IDs use `rowId`.
+- JSONB fields return native JSON values. Numbers in columns such as event `data` and state
+  values are tagged: a decimal is `{"__fixed__": "1.5"}`, and an integer outside the safe
+  JavaScript range is `{"__big_int__": "1152921504606846976"}`.
+- For trading, `dexMarket(tokenA:, tokenB:)` returns pool fills, reserves, 24-hour totals
+  and paginated candles in one query.
+
+The API comes from the PostGraphile v5 Amber preset in
+[`xian-stack`](https://github.com/xian-technology/xian-stack). To run such a node, follow
+the [installation guide](https://docs.xian.technology/node/installation) or the
+[node skill](https://github.com/xian-technology/xian-ai-skills/blob/main/xian-node-skill/SKILL.md),
+with an approved genesis and a matching node image.
+
 ## Principles
 
-- **Context, not code.** The repo holds the *prompt-time* knowledge an
-  LLM needs to produce correct Xian artifacts. Application logic lives
-  in other repos.
-- **Stays in sync with the runtime.** When `xian-contracting`,
-  `xian-abci`, or the indexed surface in `xian-py` changes in a way
-  that affects how to write contracts or query data, this repo is the
-  destination for the prompt-side update.
-- **One topic per file.** Each guide covers one surface so LLMs can be
-  primed selectively without dumping unrelated context.
-- **Plain-text and JSON only.** Files are formats every LLM consumes
-  cleanly: Markdown for prose, JSON for schemas.
+- **Context, not code.** Application logic lives in other repos.
+- **In step with the runtime.** A change in `xian-contracting`, `xian-abci` or the indexed
+  data that affects contracts or queries is also made here.
+- **One topic per file.** An LLM gets only the context it needs.
+- **Markdown and JSON only.** Every LLM can read them.
 
-## Key Files
+## Key Directories
 
-- `contracting-guide.md` — comprehensive Contracting reference for LLMs:
-  language semantics, state types, decorators, standard library bridge,
-  common patterns, and gotchas. It describes the current `xian_vm_v2`
-  runtime on `main` (execution revision `xvm-execution-23`, gas schedule
-  `xvm-gas-8`). Use this when prompting for contract generation, refactoring,
-  or review.
-- `bds_graphql_schema.json` — full BDS GraphQL schema dump from the
-  stack-managed read-only BDS GraphQL surface using the native PostGraphile v5
-  Amber preset. Global object IDs use `id`; numeric database IDs use `rowId`.
-  JSONB fields return native JSON values. Use this when prompting for
-  indexed queries (blocks, transactions, addresses, events, state and state
-  history, state patches, rewards, etc.). Its tables and columns match BDS
-  schema 11. JSON columns such as event `data` and
-  state values hold V2 tagged numbers: a decimal is `{"__fixed__": "1.5"}` and
-  an integer outside the safe JavaScript range is
-  `{"__big_int__": "1152921504606846976"}`.
-  For trading, query `dexMarket(tokenA:, tokenB:)` for typed pool fills,
-  reserves, 24-hour totals and paginated candles in one operation.
+All files are in the root:
 
-For Malachite node setup, follow the [installation guide](https://docs.xian.technology/node/installation)
-or use the [node skill](../xian-ai-skills/xian-node-skill/SKILL.md) with an
-approved genesis and matching node image.
-
-## Typical Use Cases
-
-- generate or refactor Contracting-style smart contracts
-- generate Contracting-aware test cases that match the runtime
-  semantics
-- generate GraphQL queries against a BDS-enabled Xian node
-- review contract code or queries for inconsistencies with the current
-  runtime surface
+- `contracting-guide.md` — contract reference
+- `bds_graphql_schema.json` — GraphQL schema
 
 ## Validation
 
-Check the contracting guide against `xian-contracting` and the GraphQL
-schema against the indexed BDS surface. Parse the JSON and check that all
-guide files are readable as UTF-8.
+CI parses the JSON and checks that the guides are readable UTF-8. When you change a file,
+compare the guide with `xian-contracting` and the schema with the GraphQL API of a current
+BDS node.
 
 ## Related Docs
 
-- [`../xian-contracting/README.md`](../xian-contracting/README.md) — contracting runtime that the guide describes
-- [`../xian-py/README.md`](../xian-py/README.md) — Python SDK with the indexed BDS query helpers
-- [`../xian-ai-skills/README.md`](../xian-ai-skills/README.md) — packaged Claude Code / Anthropic skills for Xian work
-- [`../xian-mcp-server/README.md`](../xian-mcp-server/README.md) — MCP server that exposes Xian to AI assistants programmatically
+- [AGENTS.md](AGENTS.md) — guidance for AI agents and contributors
+- [`xian-contracting`](https://github.com/xian-technology/xian-contracting) — the runtime the guide describes
+- [`xian-py`](https://github.com/xian-technology/xian-py) — Python SDK with helpers for indexed queries
+- [`xian-ai-skills`](https://github.com/xian-technology/xian-ai-skills) — skills for coding agents
+- [`xian-mcp-server`](https://github.com/xian-technology/xian-mcp-server) — tools for AI assistants
+
+## License
+
+MIT, see [LICENSE](LICENSE).
