@@ -545,7 +545,8 @@ Time semantics:
 - `now` is UTC-based and represented through Xian's deterministic datetime
   bridge
 - precision is effectively microseconds
-- on an `on_demand` network, time does not advance while the chain is idle
+- time moves only when a block is committed: a halted chain stands still, and the
+  first block after a gap can carry an older timestamp
 - time-based logic must be checked when a transaction executes
 
 Good:
@@ -679,7 +680,7 @@ storage key, charged before parsing, once per module per transaction. Static
 imports and dynamic contract loads share that budget. Each transaction loads
 at most 512 modules and 16 MiB of aggregate IR, including with metering disabled.
 
-For metered transactions, revision 21 applies the governed `__chi_minimums`
+For metered transactions, the VM applies the governed `__chi_minimums`
 to both successful and failed calls. Before any unused-chi charge, take the
 maximum of execution chi, `min_tx_chi` and
 `ceil(signed_wire_bytes / bytes_per_chi)`. Fresh genesis sets those two
@@ -909,8 +910,8 @@ Rules:
 - names must be lowercase ASCII with digits/underscores only
 - names are capped at 64 characters
 - source size is capped by the runtime submission limit
-- omit `chi` to let the SDK simulate and supply the simulated chi plus a fixed
-  2-chi margin; an explicit `chi` must stay within the chain's `max_tx_chi`
+- omit `chi` to let the SDK simulate and supply the simulated chi plus a margin
+  (2 chi, more for validator withdrawals); an explicit `chi` must stay within the chain's `max_tx_chi`
   (200,000 by default), or CheckTx rejects the transaction
 - do not hardcode public RPC endpoints or public chain IDs in generic examples
 
